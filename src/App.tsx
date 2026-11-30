@@ -4,6 +4,10 @@ import Home from './pages/Home'
 import History from './pages/History'
 import Stats from './pages/Stats'
 import Settings from './pages/Settings'
+import Exercises from './pages/Exercises'
+import ExerciseEdit from './pages/ExerciseEdit'
+import Workouts from './pages/Workouts'
+import WorkoutEdit from './pages/WorkoutEdit'
 
 export default function App() {
   return (
@@ -13,6 +17,10 @@ export default function App() {
         <Route path="/verlauf" element={<History />} />
         <Route path="/statistiken" element={<Stats />} />
         <Route path="/einstellungen" element={<Settings />} />
+        <Route path="/einstellungen/uebungen" element={<Exercises />} />
+        <Route path="/einstellungen/uebungen/:id" element={<ExerciseEdit />} />
+        <Route path="/einstellungen/workouts" element={<Workouts />} />
+        <Route path="/einstellungen/workouts/:id" element={<WorkoutEdit />} />
         <Route path="*" element={<Home />} />
       </Routes>
       <BottomNav />
