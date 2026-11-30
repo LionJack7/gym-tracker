@@ -1,8 +1,12 @@
 # Gym Tracker
 
 Persönliches Trainingstagebuch fürs Handy (Android, Chrome) als installierbare Web-App (PWA).
-Die App arbeitet immer zuerst lokal auf dem Handy (offline-first) und synchronisiert im Hintergrund mit einer
-Cloudflare-D1-Datenbank.
+Die App arbeitet immer zuerst lokal auf dem Handy (offline-first).
+
+**Online:** https://lionjack7.github.io/gym-tracker/ (GitHub Pages, wird bei jedem Push auf `main` automatisch
+aktualisiert). In dieser Version werden die Daten dauerhaft auf dem Handy gespeichert und lassen sich unter
+Einstellungen → „Daten sichern“ als Backup-Datei sichern und wiederherstellen.
+Optional kann die App zusätzlich auf Cloudflare mit Sync zwischen Geräten laufen (siehe unten).
 
 ## Funktionen
 
@@ -74,7 +78,14 @@ npm run dev
 Ohne Cloudflare-Umgebung läuft die App lokal, der Sync zeigt dann „Sync nicht verfügbar“.
 Weitere Befehle: `npm run build` (Typprüfung und Build nach `dist/`), `npm run typecheck`.
 
-## Deployment auf Cloudflare (ohne Kommandozeile)
+## Veröffentlichung auf GitHub Pages (aktuell aktiv)
+
+Der Workflow `.github/workflows/pages.yml` baut die App bei jedem Push auf `main` mit
+`BASE_PATH=/gym-tracker/` und `VITE_SYNC=off` und veröffentlicht sie auf GitHub Pages.
+Ohne Server gibt es keinen Sync; die Einstellungen zeigen stattdessen „Daten sichern“ (Backup).
+Die App bittet Chrome außerdem um dauerhaften Speicher, damit die Daten nicht automatisch gelöscht werden.
+
+## Optional: Deployment auf Cloudflare mit Sync (ohne Kommandozeile)
 
 Alles passiert im Browser im [Cloudflare-Dashboard](https://dash.cloudflare.com). Der kostenlose Plan reicht.
 

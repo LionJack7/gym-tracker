@@ -10,6 +10,7 @@ import { fmtClock, fmtDate, fmtTime } from '../lib/format'
 import { fmtSet, isValidSet, targetSets } from '../lib/exercise'
 import { lastPerformance } from '../lib/history'
 import { requestSync } from '../sync/sync'
+import { SYNC_ENABLED } from '../lib/config'
 
 export default function Training() {
   const active = useActiveSession()
@@ -41,7 +42,7 @@ export default function Training() {
       return
     }
     await finishSession(active.id)
-    requestSync('training-finished')
+    if (SYNC_ENABLED) requestSync('training-finished')
     nav(`/verlauf/${active.id}`, { replace: true })
   }
 

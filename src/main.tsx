@@ -11,14 +11,19 @@ import './index.css'
 import App from './App'
 import { ensureSeeded } from './db/seed'
 import { initSync } from './sync/sync'
+import { SYNC_ENABLED, BASE } from './lib/config'
+import { requestPersistentStorage } from './lib/backup'
 
 ensureSeeded()
   .catch((e) => console.error('Startdaten konnten nicht angelegt werden', e))
-  .finally(() => void initSync())
+  .finally(() => {
+    if (SYNC_ENABLED) void initSync()
+  })
+void requestPersistentStorage()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={BASE.replace(/\/$/, '') || '/'}>
       <App />
     </BrowserRouter>
   </StrictMode>,

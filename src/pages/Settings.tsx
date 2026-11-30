@@ -3,6 +3,8 @@ import { Card, PageHeader, SectionTitle } from '../components/ui'
 import { IconChevronRight } from '../components/Icons'
 import { useExercises, useWorkouts } from '../db/hooks'
 import { SyncSettings } from '../components/SyncSettings'
+import { BackupSettings } from '../components/BackupSettings'
+import { SYNC_ENABLED } from '../lib/config'
 
 function Row({ to, title, sub }: { to: string; title: string; sub?: string }) {
   return (
@@ -28,7 +30,8 @@ export default function Settings() {
           <Row to="/einstellungen/workouts" title="Workouts" sub={`${workouts?.length ?? 0} Workouts`} />
           <Row to="/einstellungen/uebungen" title="Übungen" sub={`${exercises?.length ?? 0} Übungen`} />
         </Card>
-        <SyncSettings />
+        {SYNC_ENABLED && <SyncSettings />}
+        <BackupSettings />
       </div>
     </div>
   )
