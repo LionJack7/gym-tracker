@@ -1,6 +1,9 @@
 import { Route, Routes } from 'react-router-dom'
 import { BottomNav } from './components/BottomNav'
 import Home from './pages/Home'
+import Training from './pages/Training'
+import TrainingExercise from './pages/TrainingExercise'
+import { ToastHost } from './components/Toast'
 import History from './pages/History'
 import Stats from './pages/Stats'
 import Settings from './pages/Settings'
@@ -14,6 +17,8 @@ export default function App() {
     <div className="mx-auto min-h-dvh max-w-md pb-nav">
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/training" element={<Training />} />
+        <Route path="/training/uebung/:exerciseId" element={<TrainingExercise />} />
         <Route path="/verlauf" element={<History />} />
         <Route path="/statistiken" element={<Stats />} />
         <Route path="/einstellungen" element={<Settings />} />
@@ -24,6 +29,7 @@ export default function App() {
         <Route path="*" element={<Home />} />
       </Routes>
       <BottomNav />
+      <ToastHost />
     </div>
   )
 }
