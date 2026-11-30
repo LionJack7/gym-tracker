@@ -85,7 +85,7 @@ export function SyncSettings() {
       <SectionTitle>Sync-Schlüssel</SectionTitle>
       <Card className="p-4">
         <p className="text-sm text-muted">
-          Mit diesem Schlüssel sind deine Daten auf dem Server geschützt. Gib ihn auf einem anderen Gerät ein, um dort dieselben Daten zu nutzen. Behandle ihn wie ein Passwort.
+          Mit diesem Schlüssel sind deine Daten auf dem Server gespeichert und geschützt. Speichere ihn an einem sicheren Ort (z. B. als Notiz oder im Passwortmanager). Nach dem Löschen der Browserdaten oder auf einem neuen Handy gibst du ihn unten ein und hast sofort alle Daten wieder. Gib ihn niemandem.
         </p>
         <button
           type="button"

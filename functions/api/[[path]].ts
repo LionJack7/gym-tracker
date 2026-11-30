@@ -5,6 +5,9 @@
  *   POST /api/push            – lädt geänderte Datensätze hoch
  *   GET  /api/pull?since=N    – liefert alle Änderungen seit Cursor N
  *
+ * Die API erlaubt Aufrufe von anderen Adressen (CORS), damit auch die Version auf GitHub Pages
+ * synchronisieren kann. Geschützt sind die Daten allein durch den Sync-Schlüssel (keine Cookies).
+ *
  * Jede Anfrage (außer health) braucht den Sync-Schlüssel im Header "X-Sync-Key".
  * Gespeichert wird nur dessen SHA-256-Hash; Daten werden ausschließlich zu diesem Hash
  * gelesen und geschrieben. Die Tabellen werden beim ersten Aufruf automatisch angelegt.
@@ -50,10 +53,17 @@ async function ensureSchema(db: D1Database): Promise<void> {
   schemaReady = true
 }
 
+const CORS_HEADERS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-methods': 'GET, POST, OPTIONS',
+  'access-control-allow-headers': 'content-type, x-sync-key',
+  'access-control-max-age': '86400',
+}
+
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...CORS_HEADERS },
   })
 }
 
@@ -137,6 +147,9 @@ async function handlePull(db: D1Database, userHash: string, url: URL): Promise<R
 export const onRequest: PagesFunction<Env> = async ({ request, env, params }) => {
   const path = Array.isArray(params.path) ? params.path.join('/') : (params.path ?? '')
   const url = new URL(request.url)
+
+  // CORS-Vorabanfrage des Browsers
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS })
 
   if (!env.DB) return json({ error: 'Datenbank nicht eingerichtet (D1-Binding "DB" fehlt)' }, 503)
   try {

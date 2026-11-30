@@ -1,4 +1,5 @@
 import type { SyncTable } from '../db/types'
+import { API_URL } from '../lib/config'
 
 export interface RemoteChange {
   table: SyncTable
@@ -16,7 +17,7 @@ async function request<T>(path: string, key: string | null, init: RequestInit = 
   const timer = setTimeout(() => ctrl.abort(), 20_000)
   let res: Response
   try {
-    res = await fetch(`/api/${path}`, {
+    res = await fetch(`${API_URL}/api/${path}`, {
       ...init,
       cache: 'no-store',
       signal: ctrl.signal,
