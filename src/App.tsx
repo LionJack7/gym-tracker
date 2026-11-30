@@ -5,6 +5,7 @@ import Training from './pages/Training'
 import TrainingExercise from './pages/TrainingExercise'
 import { ToastHost } from './components/Toast'
 import History from './pages/History'
+import HistoryDetail from './pages/HistoryDetail'
 import Stats from './pages/Stats'
 import Settings from './pages/Settings'
 import Exercises from './pages/Exercises'
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/training" element={<Training />} />
         <Route path="/training/uebung/:exerciseId" element={<TrainingExercise />} />
         <Route path="/verlauf" element={<History />} />
+        <Route path="/verlauf/:id" element={<HistoryDetail />} />
         <Route path="/statistiken" element={<Stats />} />
         <Route path="/einstellungen" element={<Settings />} />
         <Route path="/einstellungen/uebungen" element={<Exercises />} />
