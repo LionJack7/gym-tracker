@@ -14,7 +14,13 @@ Cloudflare-D1-Datenbank.
 - **Statistiken:** Trainings pro Woche, Trainings diesen Monat, Streak (Wochen mit allen Workouts),
   Kalender-Heatmap, Ø Dauer, Fortschritt pro Übung, persönliche Rekorde, Häufigkeit der Workouts.
 - **Einstellungen:** Übungen und Workouts verwalten (umbenennen, hinzufügen, löschen, sortieren),
-  Übungstypen, Sync-Status und Sync-Schlüssel.
+  Übungstypen, Anzahl Sätze pro Übung, Sync-Status und Sync-Schlüssel.
+
+### Anzahl Sätze
+
+Jede Übung hat eine geplante Satzanzahl (Standard 3, einstellbar 1–10 unter Einstellungen → Übungen).
+Im Training steht bei jeder Übung z. B. „2/3“. Ist die Anzahl erreicht, wird die Übung automatisch
+abgehakt. Weitere Sätze sind trotzdem möglich (Zusatzsatz).
 
 ### Übungstypen
 

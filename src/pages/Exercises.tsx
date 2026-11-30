@@ -4,7 +4,7 @@ import { Button, Card, IconButton, PageHeader, Sheet, TextField } from '../compo
 import { IconChevronRight, IconDown, IconPencil, IconPlus, IconUp } from '../components/Icons'
 import { groupExercises, useExercises } from '../db/hooks'
 import { moveExercise, moveGroup, renameGroup } from '../db/repo'
-import { TYPE_LABELS } from '../lib/exercise'
+import { TYPE_LABELS, targetSets } from '../lib/exercise'
 
 export default function Exercises() {
   const exercises = useExercises()
@@ -73,7 +73,7 @@ export default function Exercises() {
                     <span className="flex-1">
                       <span className="block">{e.name}</span>
                       <span className="block text-sm text-muted">
-                        {TYPE_LABELS[e.type].title}
+                        {targetSets(e)} Sätze, {TYPE_LABELS[e.type].title}
                         {e.perSide && e.type !== 'bodyweight' ? ', pro Seite' : ''}
                       </span>
                     </span>

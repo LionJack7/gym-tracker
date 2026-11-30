@@ -43,6 +43,7 @@ export async function insertDefaults(): Promise<void> {
         group,
         type: ex.type ?? 'weight',
         perSide: ex.perSide ?? false,
+        targetSets: 3,
         order: order++,
         updatedAt: now,
         deleted: false,

@@ -9,6 +9,13 @@ export const TYPE_LABELS: Record<ExerciseType, { title: string; hint: string }> 
 
 type ExLike = Pick<Exercise, 'type' | 'perSide'> | undefined
 
+export const DEFAULT_SETS = 3
+
+/** Geplante Anzahl Sätze einer Übung */
+export function targetSets(ex: Pick<Exercise, 'targetSets'> | undefined): number {
+  return ex?.targetSets ?? DEFAULT_SETS
+}
+
 /** Einheit für das Gewichtsfeld */
 export function weightUnit(ex: ExLike): string {
   if (ex?.type === 'bodyweight') return 'kg Zusatz'

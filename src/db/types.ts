@@ -22,6 +22,8 @@ export interface Exercise extends SyncFields {
   type: ExerciseType
   /** Gewicht wird pro Seite/Hand eingetragen; fürs Volumen ×2. */
   perSide: boolean
+  /** Geplante Anzahl Sätze (fehlt bei alten Datensätzen → Standard 3) */
+  targetSets?: number
   order: number
 }
 

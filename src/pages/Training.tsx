@@ -7,7 +7,7 @@ import { useActiveSession, useDoneSessions, useExerciseMap } from '../db/hooks'
 import { discardSession, finishSession, mutateSession } from '../db/repo'
 import { useNow, useWakeLock } from '../lib/hooks'
 import { fmtClock, fmtDate, fmtTime } from '../lib/format'
-import { fmtSet, isValidSet } from '../lib/exercise'
+import { fmtSet, isValidSet, targetSets } from '../lib/exercise'
 import { lastPerformance } from '../lib/history'
 import { requestSync } from '../sync/sync'
 
@@ -84,7 +84,12 @@ export default function Training() {
                   </span>
                 </button>
                 <Link to={`/training/uebung/${entry.exerciseId}`} className="min-w-0 flex-1 py-3 pr-4 active:opacity-70">
-                  <div className={`font-display text-xl leading-tight font-semibold ${entry.done ? 'line-through decoration-2' : ''}`}>{ex?.name ?? entry.name}</div>
+                  <div className="flex items-baseline gap-2">
+                    <div className={`min-w-0 flex-1 truncate font-display text-xl leading-tight font-semibold ${entry.done ? 'line-through decoration-2' : ''}`}>{ex?.name ?? entry.name}</div>
+                    <div className={`num shrink-0 text-lg font-semibold ${sets.length >= targetSets(ex) ? 'text-accent' : 'text-muted'}`} aria-label={`${sets.length} von ${targetSets(ex)} Sätzen`}>
+                      {sets.length}/{targetSets(ex)}
+                    </div>
+                  </div>
                   {sets.length > 0 ? (
                     <div className="mt-0.5 truncate text-sm text-accent">{sets.map((s) => fmtSet(ex, s)).join(', ')}</div>
                   ) : last ? (

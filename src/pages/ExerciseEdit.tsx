@@ -7,7 +7,8 @@ import { db } from '../db/db'
 import { useExercises } from '../db/hooks'
 import { createExercise, deleteExercise, updateExercise } from '../db/repo'
 import type { ExerciseType } from '../db/types'
-import { TYPE_LABELS } from '../lib/exercise'
+import { DEFAULT_SETS, TYPE_LABELS } from '../lib/exercise'
+import { Stepper } from '../components/Stepper'
 
 export default function ExerciseEdit() {
   const { id } = useParams()
@@ -22,6 +23,7 @@ export default function ExerciseEdit() {
   const [group, setGroup] = useState(params.get('gruppe') ?? '')
   const [type, setType] = useState<ExerciseType>('weight')
   const [perSide, setPerSide] = useState(false)
+  const [sets, setSets] = useState(String(DEFAULT_SETS))
   const [loaded, setLoaded] = useState(isNew)
   const [confirmDelete, setConfirmDelete] = useState(false)
 
@@ -31,6 +33,7 @@ export default function ExerciseEdit() {
       setGroup(existing.group)
       setType(existing.type)
       setPerSide(existing.perSide)
+      setSets(String(existing.targetSets ?? DEFAULT_SETS))
       setLoaded(true)
     }
   }, [existing, loaded])
@@ -39,11 +42,12 @@ export default function ExerciseEdit() {
     return <PageHeader title="Übung nicht gefunden" back />
   }
 
-  const valid = name.trim() !== '' && group.trim() !== ''
+  const setCount = Number(sets)
+  const valid = name.trim() !== '' && group.trim() !== '' && Number.isInteger(setCount) && setCount >= 1 && setCount <= 10
 
   const save = async () => {
     if (!valid) return
-    const data = { name: name.trim(), group: group.trim(), type, perSide: type === 'bodyweight' ? false : perSide }
+    const data = { name: name.trim(), group: group.trim(), type, perSide: type === 'bodyweight' ? false : perSide, targetSets: setCount }
     if (isNew) await createExercise(data)
     else await updateExercise(id!, data)
     nav(-1)
@@ -100,6 +104,18 @@ export default function ExerciseEdit() {
             ))}
           </div>
         </fieldset>
+
+        <div className="rounded-xl bg-bg px-4 py-3">
+          <div className="flex items-center gap-4">
+            <span className="flex-1">
+              <span className="block">Anzahl Sätze</span>
+              <span className="block text-sm text-muted">Ist sie erreicht, wird die Übung im Training abgehakt</span>
+            </span>
+            <div className="w-44 shrink-0">
+              <Stepper label="Sätze" value={sets} onChange={(v) => setSets(String(Math.min(10, Math.max(1, Number(v) || 1))))} step={1} integer />
+            </div>
+          </div>
+        </div>
 
         {type !== 'bodyweight' && (
           <Toggle

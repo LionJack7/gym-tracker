@@ -12,6 +12,7 @@ export interface ExerciseInput {
   group: string
   type: ExerciseType
   perSide: boolean
+  targetSets: number
 }
 
 export async function createExercise(input: ExerciseInput): Promise<string> {

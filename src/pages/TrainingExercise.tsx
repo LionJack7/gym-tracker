@@ -10,7 +10,7 @@ import { mutateSession, newSet } from '../db/repo'
 import type { SetEntry } from '../db/types'
 import { useNow, useWakeLock, readLocal, writeLocal } from '../lib/hooks'
 import { fmtClock, fmtDate } from '../lib/format'
-import { TYPE_LABELS, fmtSet, isValidSet, weightOptional, weightUnit } from '../lib/exercise'
+import { TYPE_LABELS, fmtSet, isValidSet, targetSets, weightOptional, weightUnit } from '../lib/exercise'
 import { allSetsOf, checkRecord, lastPerformance } from '../lib/history'
 
 interface Draft {
@@ -59,6 +59,8 @@ export default function TrainingExercise() {
   if (!entry) return <Navigate to="/training" replace />
 
   const sets = entry.sets
+  const target = targetSets(ex)
+  const open = Math.max(0, target - sets.length)
   const parsed = parseSetInput(ex, w, r)
 
   const addSet = async () => {
@@ -66,7 +68,11 @@ export default function TrainingExercise() {
     const set = newSet(parsed.weight, parsed.reps)
     // Rekorde erst, wenn es frühere Trainings mit dieser Übung gibt
     const record = history.length ? checkRecord(ex, set, [...history, ...sets]) : null
-    await mutateSession(active.id, (list) => list.map((e) => (e.exerciseId === exerciseId ? { ...e, sets: [...e.sets, set] } : e)))
+    // Ist die geplante Satzanzahl erreicht, wird die Übung automatisch abgehakt
+    const reached = sets.length + 1 === target
+    await mutateSession(active.id, (list) =>
+      list.map((e) => (e.exerciseId === exerciseId ? { ...e, sets: [...e.sets, set], done: e.done || reached } : e)),
+    )
     if (record) showRecord('Neuer Rekord', record)
     else navigator.vibrate?.(15)
   }
@@ -110,11 +116,13 @@ export default function TrainingExercise() {
           )}
         </section>
 
-        <h2 className="mt-5 mb-2 px-1 font-display text-lg font-semibold text-muted">Heute</h2>
-        {sets.length === 0 ? (
-          <p className="px-1 text-muted">Trag unten deinen ersten Satz ein.</p>
-        ) : (
-          <ol className="flex flex-col gap-2">
+        <h2 className="mt-5 mb-2 flex justify-between px-1 font-display text-lg font-semibold text-muted">
+          <span>Heute</span>
+          <span className={sets.length >= target ? 'text-accent' : ''}>
+            {sets.length} von {target} Sätzen
+          </span>
+        </h2>
+        <ol className="flex flex-col gap-2">
             {sets.map((s, i) => (
               <li key={s.id}>
                 <button
@@ -128,8 +136,17 @@ export default function TrainingExercise() {
                 </button>
               </li>
             ))}
-          </ol>
-        )}
+            {Array.from({ length: open }, (_, k) => (
+              <li
+                key={`open-${k}`}
+                className="flex min-h-14 items-center gap-4 rounded-2xl border border-dashed border-line px-4 text-muted"
+                aria-label={`Satz ${sets.length + k + 1} offen`}
+              >
+                <span className="num w-8 text-2xl font-bold">{sets.length + k + 1}</span>
+                <span>{k === 0 ? 'Als Nächstes' : 'Offen'}</span>
+              </li>
+            ))}
+        </ol>
       </div>
 
       <div className="fixed inset-x-0 bottom-nav z-20 mx-auto max-w-md">
@@ -150,7 +167,7 @@ export default function TrainingExercise() {
               <IconCheck strokeWidth={3} />
             </Button>
             <Button big variant="primary" className="flex-1 text-xl" disabled={!parsed} onClick={addSet}>
-              Satz {sets.length + 1} speichern
+              {sets.length < target ? `Satz ${sets.length + 1} von ${target} speichern` : `Zusatzsatz ${sets.length + 1} speichern`}
             </Button>
           </div>
         </div>
