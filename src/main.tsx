@@ -10,8 +10,11 @@ import '@fontsource/barlow-condensed/latin-700.css'
 import './index.css'
 import App from './App'
 import { ensureSeeded } from './db/seed'
+import { initSync } from './sync/sync'
 
-ensureSeeded().catch((e) => console.error('Seed fehlgeschlagen', e))
+ensureSeeded()
+  .catch((e) => console.error('Startdaten konnten nicht angelegt werden', e))
+  .finally(() => void initSync())
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
